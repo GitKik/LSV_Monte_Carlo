@@ -3,7 +3,7 @@
 
 // =============================================================
 // Matrix
-// -------------------------------------------------------------
+// 
 // Matrix of doubles, stored row by row.
 // Indices start at 0: get(0, 0) is the top-left element.
 // =============================================================
@@ -36,7 +36,7 @@ public:
 
     // Returns a new matrix that is the result of multiplying each element of this matrix by the scalar.
     Matrix homothetie(double scalar);
-    
+
     // Prints the matrix to the console, one row per line.
     void display() const;
 
