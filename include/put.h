@@ -13,6 +13,6 @@ public:
     // Payoff at maturity for a given spot S_T.
     double payoff(double spot) const;
 
-    // Redefines display: prints "Call" then the option details.
+    // Redefines display: prints "Put" then the option details.
     void display() const;
 };
