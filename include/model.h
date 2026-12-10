@@ -22,7 +22,7 @@ public:
     void setRiskFreeRate(double newRiskFreeRate);
     void setDividendYield(double newDividendYield);
 
-    // Prints the name, r and q.
+    // Prints the name, r and q
     void display() const;
 
 private:
