@@ -8,9 +8,13 @@
 // 
 // It is a Model and has a HestonModel and a LocalVolatility 
 // =============================================================
-class LSVModel : public Model {
+class LSVModel : public HestonModel {
 public:
     LSVModel(const HestonModel& heston, const LocalVolatility& localVol);
+
+    // Overrides of the base class Model
+    ModelState evolve(const ModelState& current, double ZS, double ZV,
+                      double dt, double t) const override; 
 
     // Leverage function 
     double getLeverage(double t, double spot) const;
@@ -19,7 +23,6 @@ public:
     double evolveSpot(double spot, double variance, double ZS, double dt, double t) const;
 
     // Getters
-    double getInitialSpot() const;
     const HestonModel& getHeston() const; 
     const LocalVolatility& getLocalVol() const;
     bool getUseEstimatedLeverage() const;
@@ -30,7 +33,6 @@ public:
     void display() const;
 
 private:
-    HestonModel heston; // Sto Vol
     LocalVolatility localVol; // Local Vol
     bool useEstimatedLeverage; // true if we use the local volatility, false if we use the Heston model (L(t, S) = 1)
 };

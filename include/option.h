@@ -12,6 +12,12 @@ public:
     // Initialising constructor.
     Option(double strike, double maturity);
 
+    // Destructor
+    virtual ~Option() {}
+
+    // Redefined by Call and Put.
+    virtual double payoff(double spot) const;
+
     // Setters 
     void setStrike(double newStrike);
     void setMaturity(double newMaturity);
@@ -24,6 +30,6 @@ public:
     void display() const;
 
 private:
-    double strike;     // K
-    double maturity;   // T, in years
+    double strike; //K
+    double maturity; // T in years
 };

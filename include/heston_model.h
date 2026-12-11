@@ -12,6 +12,13 @@ public:
                 double kappa, double theta, double xi, double rho,
                 double initialVariance, double initialSpot);
 
+    // Overrides of the base class Model
+    ModelState evolve(const ModelState& current, double ZS, double ZV,
+                      double dt, double t) const override;
+    double getInitialVariance() const override;
+    double getInitialSpot() const override;
+    Matrix getCorrelationMatrix() const override;
+
     // Euler step of the variance (function required by the subject).
     double evolveVariance(double variance, double ZV, double dt) const;
 
@@ -19,8 +26,6 @@ public:
     double evolveSpot(double spot, double variance, double ZS, double dt) const;
 
     // Getters
-    double getInitialSpot() const;
-    double getInitialVariance() const;
     double getKappa() const;
     double getTheta() const;
     double getXi() const;

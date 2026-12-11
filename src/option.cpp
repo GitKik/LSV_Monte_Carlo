@@ -1,6 +1,11 @@
 #include "option.h"
+#include <stdexcept> 
 
 Option::Option(double strike, double maturity) : strike(strike), maturity(maturity) {}
+
+double Option::payoff(double spot) const {
+    throw std::logic_error("Option::payoff: no payoff for a generic Option, use Call or Put");
+}
 
 void Option::setStrike(double newStrike) {
     strike = newStrike;
